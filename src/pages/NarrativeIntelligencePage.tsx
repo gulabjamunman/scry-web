@@ -20,6 +20,8 @@ import {
   type NarrativeArc,
   type NarrativeArcSection,
 } from "@/lib/api"
+import { getStoryBrief, type StoryBriefRow } from "@/lib/storyBrief"
+import StoryBriefView from "@/components/story/StoryBriefView"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Publisher colours
@@ -762,13 +764,14 @@ export default function NarrativeIntelligencePage() {
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState<string | null>(null)
   const [gated,   setGated]   = useState(false)
+  const [brief,   setBrief]   = useState<StoryBriefRow | null>(null)
 
   useEffect(() => {
     if (!clusterId) { setError("No cluster ID provided"); setLoading(false); return }
     if (!ready) return
     if (!isLoggedIn && !isFree(clusterId)) { setGated(true); setLoading(false); return }
-    getClusterIntelligence(clusterId)
-      .then(r => { if (!r) setError("Cluster not found"); else setData(r) })
+    Promise.all([getClusterIntelligence(clusterId), getStoryBrief(clusterId).catch(() => null)])
+      .then(([r, b]) => { if (!r) setError("Cluster not found"); else { setData(r); setBrief(b) } })
       .catch(e => setError(e.message))
       .finally(() => setLoading(false))
   }, [clusterId, isLoggedIn, isFree, ready])
@@ -811,8 +814,20 @@ export default function NarrativeIntelligencePage() {
 
       {data && (
         <>
-          <StoryIdentity data={data} />
-          <NarrativeArcBlock identity={data.identity} articles={data.articles} />
+          {brief ? (
+            <>
+              <StoryBriefView brief={brief.brief} identity={data.identity} articles={data.articles} generatedAt={brief.generated_at} />
+              <div className="pt-8">
+                <h2 className="text-xl font-bold tracking-tight">Scores and data</h2>
+                <p className="text-sm text-muted-foreground">Scry's framing and language scores for the reports in this story.</p>
+              </div>
+            </>
+          ) : (
+            <>
+              <StoryIdentity data={data} />
+              <NarrativeArcBlock identity={data.identity} articles={data.articles} />
+            </>
+          )}
           <NarrativeLandscape articles={data.articles} />
           <CoverageMap stats={data.publisher_stats} silent={data.identity.publishers_silent} />
           <NarrativeSignals data={data} />
