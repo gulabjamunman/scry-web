@@ -327,11 +327,17 @@ function NarrativeArcBlock({ identity, articles }: {
     )
   }
   if (!identity.narrative_arc) {
+    // Arcs are written from scored articles only, so say what the story is waiting for.
+    const scored = articles.filter(a => a.ai_framing_direction !== null).length
     return (
       <div className="rounded-xl border bg-card shadow-sm p-6">
         <div className="flex items-center gap-3">
           <RotatingLoader />
-          <p className="text-sm text-muted-foreground">Arc will be generated on the next pipeline run.</p>
+          <p className="text-sm text-muted-foreground">
+            {scored < 2
+              ? `The arc is written once at least 2 articles in this story are analysed. ${scored} of ${articles.length} analysed so far.`
+              : "Arc will be written in the next analysis run."}
+          </p>
         </div>
       </div>
     )
