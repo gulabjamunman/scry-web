@@ -126,7 +126,13 @@ export default function NewsroomPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-10 space-y-10">
 
-      {/* ── Identity card ───────────────────────────────────────────────── */}
+      {/* ── Identity card (only for members of a newsroom) ─────────────── */}
+      {!membership ? (
+        <div className="space-y-1">
+          <h1 className="text-lg font-bold tracking-tight">Newsroom tools</h1>
+          <p className="text-sm text-muted-foreground">Open to everyone. The Draft Analyzer is available to partner newsrooms.</p>
+        </div>
+      ) : (
       <div className="rounded-xl border bg-card p-6 space-y-4">
 
         {/* Header row */}
@@ -186,6 +192,7 @@ export default function NewsroomPage() {
         )}
 
       </div>
+      )}
 
       {/* ── Section label ───────────────────────────────────────────────── */}
       <div>

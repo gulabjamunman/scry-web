@@ -249,11 +249,6 @@ export default function ClusterListPage({ trending = false }: { trending?: boole
             : "Story clusters observed across 17 Indian news publishers."
           }
         </p>
-        {!isLoggedIn && (
-          <p className="text-xs text-primary font-medium pt-1">
-            2 stories free to read · Sign up to unlock all
-          </p>
-        )}
         {!loading && (
           <p className="text-xs text-muted-foreground font-mono">
             {showingMajor ? `${clusters.length} major stories` : `${clusters.length} clusters indexed`}
