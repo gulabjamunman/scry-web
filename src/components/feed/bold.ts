@@ -124,12 +124,28 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
     for (const l of wrap(ctx, s.hook, W - P * 2).slice(0, 3)) { ctx.fillText(l, P, y); y += 52 }
     y += 34
   }
-  ctx.fillStyle = "#FFFFFF"
-  ctx.font = "800 26px Inter, sans-serif"
-  ctx.globalAlpha = 0.55
-  ctx.fillText(checked ? "THE FACTS" : "THE GIST", P, y)
-  ctx.globalAlpha = 1
-  y += 40
+  // No gist yet (story not analysed): show how outlets are headlining it instead of an empty section.
+  const heads = !facts.length ? (s.headlines || []).slice(0, shot ? 2 : 3) : []
+  if (facts.length || heads.length) {
+    ctx.fillStyle = "#FFFFFF"
+    ctx.font = "800 26px Inter, sans-serif"
+    ctx.globalAlpha = 0.55
+    ctx.fillText(facts.length ? (checked ? "THE FACTS" : "THE GIST") : "HOW OUTLETS ARE HEADLINING IT", P, y)
+    ctx.globalAlpha = 1
+    y += 40
+  }
+  for (const h of heads) {
+    if (y > H - 260) break
+    ctx.fillStyle = "#FFFFFF"
+    ctx.globalAlpha = 0.55
+    ctx.font = "800 22px Inter, sans-serif"
+    ctx.fillText(h.outlet.toUpperCase(), P, y + 22)
+    ctx.globalAlpha = 1
+    y += 36
+    ctx.font = "600 32px Inter, sans-serif"
+    for (const l of wrap(ctx, `“${h.headline}”`, W - P * 2).slice(0, 3)) { ctx.fillText(l, P, y + 30); y += 42 }
+    y += 34
+  }
   for (const f of facts) {
     if (y > H - 220) break
     if (f.status) {

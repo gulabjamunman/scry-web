@@ -70,7 +70,7 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
           )}
           <h2 className="text-[2rem] font-black leading-[1.02] tracking-tight text-balance">{s.title}</h2>
           {s.hook && <p className="text-lg font-bold leading-snug">{s.hook}</p>}
-          <div className="space-y-3">
+          {facts.length > 0 && <div className="space-y-3">
             <p className="text-[11px] font-black uppercase tracking-widest opacity-60">{checked ? "The facts" : "The gist"}</p>
             {facts.map((f, n) => (
               <div key={n} className="rounded-2xl bg-black/85 p-3.5 text-white">
@@ -83,7 +83,7 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
                 <p className="text-[15px] font-medium leading-snug">{f.text}</p>
               </div>
             ))}
-          </div>
+          </div>}
           {!checked && (s.headlines?.length || 0) >= 2 && (
             <div className="space-y-2">
               <p className="text-[11px] font-black uppercase tracking-widest opacity-60">How outlets are headlining it</p>
