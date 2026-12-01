@@ -3,9 +3,16 @@
 import { supabase } from "@/lib/supabase"
 import { getMajorClusters, type ClusterListItem } from "@/lib/api"
 
+export type FeedFact = {
+  text: string
+  status: "widely_reported" | "official" | "single_source" | "unconfirmed" | "allegation"
+  who_says: string | null
+}
+
 export type FeedStory = ClusterListItem & {
   dek?: string | null
   next?: { what: string; when: string } | null
+  facts?: FeedFact[]
 }
 
 const COLS = `
@@ -67,13 +74,13 @@ export async function withBriefs(stories: FeedStory[]): Promise<FeedStory[]> {
   if (!stories.length) return stories
   const { data, error } = await supabase
     .from("story_clusters")
-    .select("id, dek:story_brief->>dek, title_b:story_brief->>title, next:story_brief->next")
+    .select("id, dek:story_brief->>dek, title_b:story_brief->>title, next:story_brief->next, facts:story_brief->facts")
     .in("id", stories.map(s => s.id))
   if (error || !data) return stories
-  const by = new Map((data as { id: string; dek: string | null; title_b: string | null; next: FeedStory["next"] }[]).map(r => [r.id, r]))
+  const by = new Map((data as { id: string; dek: string | null; title_b: string | null; next: FeedStory["next"]; facts: FeedFact[] | null }[]).map(r => [r.id, r]))
   return stories.map(s => {
     const b = by.get(s.id)
-    return b ? { ...s, title: b.title_b || s.title, dek: b.dek, next: b.next ?? null } : s
+    return b ? { ...s, title: b.title_b || s.title, dek: b.dek, next: b.next ?? null, facts: Array.isArray(b.facts) ? b.facts : [] } : s
   })
 }
 
