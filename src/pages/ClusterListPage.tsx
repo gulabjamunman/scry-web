@@ -191,7 +191,9 @@ export default function ClusterListPage({ trending = false }: { trending?: boole
     const load = async () => {
       if (!trending && view === "major") {
         const major = await getMajorClusters()
-        if (major && major.length > 0) { setMajorReady(true); return major }
+        // Keep the major view even when it's empty: falling back to every
+        // cluster (200 of them) is the opposite of "major stories only".
+        if (major) { setMajorReady(true); return major }
         setView("all")                      // ranking not set up yet: show everything
         return null
       }
@@ -318,7 +320,11 @@ export default function ClusterListPage({ trending = false }: { trending?: boole
       {/* Empty */}
       {!loading && filtered.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16 space-y-2">
-          <p className="text-muted-foreground text-sm">No clusters match current filters.</p>
+          <p className="text-muted-foreground text-sm">
+            {showingMajor && !search && topic === "All"
+              ? "No story is big enough to count as major right now. The list updates every 6 hours."
+              : "No clusters match current filters."}
+          </p>
           {(search || topic !== "All") && (
             <button onClick={() => { setSearch(""); setTopic("All") }} className="text-xs text-primary hover:underline">
               Clear filters
