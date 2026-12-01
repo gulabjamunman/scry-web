@@ -127,38 +127,39 @@ function AppLayout() {
                 <ProtectedRoute><ReviewerHubPage /></ProtectedRoute>
               } />
 
-              {/* ── Newsroom Intelligence (org membership required) ────── */}
+              {/* ── Newsroom Intelligence (open to everyone; only the Draft Analyzer,
+                  which runs on a paid API, still needs an organisation) ── */}
               <Route path="/newsroom" element={
-                <NewsroomGuard><NewsroomPage /></NewsroomGuard>
+                <NewsroomPage />
               } />
               <Route path="/newsroom/observatory" element={
-                <NewsroomGuard><ClusterListPage /></NewsroomGuard>
+                <ClusterListPage />
               } />
               <Route path="/newsroom/observatory/trending" element={
-                <NewsroomGuard><ClusterListPage trending /></NewsroomGuard>
+                <ClusterListPage trending />
               } />
               <Route path="/newsroom/observatory/:clusterId" element={
-                <NewsroomGuard><NarrativeIntelligencePage /></NewsroomGuard>
+                <NarrativeIntelligencePage />
               } />
               <Route path="/newsroom/signals" element={
-                <NewsroomGuard><SignalsDashboard /></NewsroomGuard>
+                <SignalsDashboard />
               } />
               <Route path="/newsroom/draft" element={
                 <NewsroomGuard><DraftComparison /></NewsroomGuard>
               } />
               <Route path="/newsroom/journalists" element={
-                <NewsroomGuard><JournalistIntelligence /></NewsroomGuard>
+                <JournalistIntelligence />
               } />
 
               {/* ── Legacy gated routes — kept for old bookmarks ──────── */}
               <Route path="/signals" element={
-                <NewsroomGuard><SignalsDashboard /></NewsroomGuard>
+                <SignalsDashboard />
               } />
               <Route path="/draft" element={
                 <NewsroomGuard><DraftComparison /></NewsroomGuard>
               } />
               <Route path="/journalists" element={
-                <NewsroomGuard><JournalistIntelligence /></NewsroomGuard>
+                <JournalistIntelligence />
               } />
 
               {/* ── Auth ─────────────────────────────────────────────── */}

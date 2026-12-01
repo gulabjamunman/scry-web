@@ -39,8 +39,9 @@ export function FreeClusterProvider({ children }: { children: ReactNode }) {
     loadFreeClusterIds()
   }, [])
 
-  function isFree(clusterId: string): boolean {
-    return freeIds.has(clusterId)
+  // Every story is open to everyone, signed in or not.
+  function isFree(_clusterId: string): boolean {
+    return true
   }
 
   return (
