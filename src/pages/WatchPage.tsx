@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { formatDistanceToNow, parseISO } from "date-fns"
 import { PlayCircle, Youtube } from "lucide-react"
+import PageTop from "@/components/PageTop"
 import {
   getWatchVideos, leanVerdict, toneVerdict, titleVerdict, fmtViews,
   TONE_CLASSES, type WatchVideo, type Verdict,
@@ -17,7 +18,7 @@ function VideoCard({ v }: { v: WatchVideo }) {
   return (
     <button
       onClick={() => navigate(`/watch/${v.id}`)}
-      className="text-left rounded-xl border bg-card overflow-hidden hover:bg-muted/30 transition-colors group"
+      className="text-left rounded-3xl bg-card ring-1 ring-white/[0.06] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:ring-white/20 group"
     >
       <div className="relative aspect-video bg-muted">
         <img
@@ -33,8 +34,8 @@ function VideoCard({ v }: { v: WatchVideo }) {
           <span className="absolute top-2 left-2 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-black/70 text-white">Short</span>
         )}
       </div>
-      <div className="p-3 space-y-2">
-        <p className="text-sm font-semibold leading-snug line-clamp-2">{v.headline}</p>
+      <div className="p-4 space-y-2.5">
+        <p className="text-[15px] font-extrabold leading-snug tracking-tight line-clamp-2">{v.headline}</p>
         <p className="text-[11px] text-muted-foreground">
           {v.channel}{v.views != null ? ` · ${fmtViews(v.views)}` : ""}{age ? ` · ${age}` : ""}
         </p>
@@ -64,15 +65,15 @@ export default function WatchPage() {
   const shown = (videos || []).filter(v => channel === "All" || v.channel === channel)
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 lg:px-6 space-y-6">
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5">
-          <Youtube className="h-5 w-5 text-primary" />
-          <h1 className="text-xl font-bold tracking-tight">Watch</h1>
-        </div>
-        <p className="text-sm text-muted-foreground max-w-xl">
-          News videos from popular YouTube channels, with Scry's read on each one: which way it leans,
-          how heated it is, and whether the title matches what's said. Tap a video to watch it with the details.
+    <div className="max-w-6xl mx-auto px-4 py-6 lg:px-8 lg:py-8 space-y-8">
+      <PageTop to="stories" />
+      <div className="space-y-4">
+        <p className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-x-pink"><Youtube className="h-4 w-4" /> Watch</p>
+        <h1 className="text-[3rem] font-black leading-[0.9] tracking-[-0.045em] sm:text-7xl">
+          YouTube news.<br /><span className="text-x-pink">Checked.</span>
+        </h1>
+        <p className="max-w-xl text-base font-medium text-muted-foreground sm:text-lg">
+          Which way each video leans, how heated it gets, and whether the title matches what's actually said.
         </p>
       </div>
 
@@ -82,10 +83,10 @@ export default function WatchPage() {
             <button
               key={c}
               onClick={() => setChannel(c)}
-              className={`text-xs px-3 py-1.5 rounded-lg border whitespace-nowrap transition-colors ${
+              className={`shrink-0 rounded-full border-2 px-4 py-2 text-xs font-black uppercase tracking-wider whitespace-nowrap transition-colors ${
                 channel === c
-                  ? "bg-primary/10 border-primary/30 text-primary font-medium"
-                  : "bg-background border-border text-muted-foreground hover:text-foreground"
+                  ? "border-x-pink bg-x-pink text-white"
+                  : "border-white/10 text-muted-foreground hover:text-foreground"
               }`}
             >
               {c}

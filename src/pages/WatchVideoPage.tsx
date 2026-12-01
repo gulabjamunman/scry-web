@@ -1,3 +1,4 @@
+import PageTop from "@/components/PageTop"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import {
@@ -56,7 +57,7 @@ function InfoCard({
   onToggle: () => void; children: React.ReactNode
 }) {
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06]">
       <button onClick={onToggle} className="w-full flex items-center gap-3 p-3.5 text-left">
         <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
         <span className="text-sm font-medium flex-1">{title}</span>
@@ -147,9 +148,7 @@ export default function WatchVideoPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 lg:px-6">
-      <button onClick={() => navigate("/watch")} className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground mb-4">
-        <ArrowLeft className="h-3.5 w-3.5" /> All videos
-      </button>
+      <div className="mb-6"><PageTop back={{ href: "/watch", label: "All videos" }} to="stories" /></div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
 
@@ -170,7 +169,7 @@ export default function WatchVideoPage() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-lg font-bold leading-snug">{video.headline}</h1>
+            <h1 className="text-2xl font-black leading-tight tracking-[-0.03em] sm:text-3xl">{video.headline}</h1>
             <p className="text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
               <span className="font-medium text-foreground">{video.channel}</span>
               {video.views != null && <span>· {fmtViews(video.views)}</span>}
@@ -184,7 +183,7 @@ export default function WatchVideoPage() {
           </div>
 
           {moments.length > 0 && (
-            <div className="rounded-xl border bg-card p-3.5 space-y-3">
+            <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] p-3.5 space-y-3">
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 <span className="text-sm font-medium">Key moments</span>
@@ -283,7 +282,7 @@ export default function WatchVideoPage() {
           {story && (
             <button
               onClick={() => navigate(`/cluster/${story.id}`)}
-              className="w-full rounded-xl border bg-card p-3.5 text-left hover:bg-muted/30 transition-colors"
+              className="w-full rounded-2xl bg-card ring-1 ring-white/[0.06] p-3.5 text-left hover:bg-muted/30 transition-colors"
             >
               <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1">
                 <Newspaper className="h-3.5 w-3.5" /> In the news · {story.outlets} outlet{story.outlets !== 1 ? "s" : ""}

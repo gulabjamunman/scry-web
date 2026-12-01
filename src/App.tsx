@@ -3,9 +3,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/AppSidebar";
-import { Menu, Telescope } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { useEffect } from "react";
@@ -42,33 +39,12 @@ function PostHogPageView() {
   return null;
 }
 
-function AppHeader() {
-  return (
-    <header className="h-13 flex items-center border-b bg-card px-4 shrink-0 gap-3">
-      <SidebarTrigger className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
-        <Menu className="h-4 w-4" />
-        <span className="text-xs font-medium tracking-wide">Menu</span>
-      </SidebarTrigger>
-      <div className="flex items-center gap-2 ml-1">
-        <Telescope className="h-4 w-4 text-primary" />
-        <span className="text-sm font-semibold tracking-tight">SCRY</span>
-      </div>
-    </header>
-  )
-}
-
 function AppLayout() {
   const mainRef = useScrollMemory();
 
   return (
-    <SidebarProvider defaultOpen={false}>
-      <div className="flex min-h-screen w-full">
-
-        <AppSidebar />
-
+    <div className="flex min-h-screen w-full">
         <div className="flex-1 flex flex-col min-w-0">
-
-          <AppHeader />
 
           <main ref={mainRef} className="flex-1 overflow-auto">
             <Routes>
@@ -92,8 +68,7 @@ function AppLayout() {
           </main>
 
         </div>
-      </div>
-    </SidebarProvider>
+    </div>
   );
 }
 
