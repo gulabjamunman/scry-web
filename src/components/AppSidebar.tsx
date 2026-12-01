@@ -8,15 +8,12 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Home, Layers, Radio, Youtube, Eye, Telescope } from "lucide-react"
+import { Home, Youtube, Telescope } from "lucide-react"
 
-// Scry shows stories, breaking stories and story arcs, and how outlets report them.
+// The feed (stories, breaking news, search) and the full video list.
 const items = [
-  { title: "Home",            url: "/",                  icon: Home,    end: true  },
-  { title: "Stories",         url: "/clusters",          icon: Layers,  end: true  },
-  { title: "Breaking",        url: "/clusters/trending", icon: Radio,   end: true  },
-  { title: "Watch",           url: "/watch",             icon: Youtube, end: false },
-  { title: "How Scry works",  url: "/transparency",      icon: Eye,     end: false },
+  { title: "Stories", url: "/",      icon: Home,    end: true  },
+  { title: "Watch",   url: "/watch", icon: Youtube, end: false },
 ]
 
 export function AppSidebar() {

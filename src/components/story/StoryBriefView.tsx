@@ -1,5 +1,4 @@
 import { createContext, useContext, useMemo, useRef, useState } from "react"
-import { Link } from "react-router-dom"
 import { format, parseISO, formatDistanceToNow } from "date-fns"
 import { ChevronLeft, ChevronRight, ExternalLink, EyeOff, Eye, Info } from "lucide-react"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -686,7 +685,6 @@ function HowMade({ brief, generatedAt }: { brief: StoryBrief; generatedAt: strin
           <li>words like "slams" or "betrayal" only appear inside quotes;</li>
           <li>the arguments for each side are of similar length.</li>
         </ul>
-        <Link to="/transparency" className="text-primary hover:underline">How Scry scores and checks stories</Link>
       </div>
     </div>
   )

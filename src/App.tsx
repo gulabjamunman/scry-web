@@ -16,9 +16,7 @@ import { AuthProvider } from "./lib/auth";
 import { FreeClusterProvider } from "./contexts/FreeClusterContext";
 
 // ── Pages ──────────────────────────────────────────────────────────────────
-import HomePage                   from "./pages/HomePage";
-import TransparencyPage           from "./pages/TransparencyPage";
-import ClusterListPage            from "./pages/ClusterListPage";
+import FeedPage                   from "./pages/FeedPage";
 import WatchPage                  from "./pages/WatchPage";
 import WatchVideoPage             from "./pages/WatchVideoPage";
 import NarrativeIntelligencePage  from "./pages/NarrativeIntelligencePage";
@@ -75,19 +73,18 @@ function AppLayout() {
           <main ref={mainRef} className="flex-1 overflow-auto">
             <Routes>
 
-              {/* Scry shows stories, breaking stories and story arcs, and how
-                  outlets report them. Other sections were removed on 1 Dec 2026. */}
-              <Route path="/"                   element={<HomePage />} />
-              <Route path="/clusters"           element={<ClusterListPage />} />
-              <Route path="/clusters/trending"  element={<ClusterListPage trending />} />
+              {/* One feed of stories (breaking first, everything searchable, YouTube
+                  coverage mixed in) and a page per story. Other sections were removed on 1 Dec 2026. */}
+              <Route path="/"                   element={<FeedPage />} />
               <Route path="/cluster/:clusterId" element={<NarrativeIntelligencePage />} />
               <Route path="/watch"              element={<WatchPage />} />
               <Route path="/watch/:id"          element={<WatchVideoPage />} />
-              <Route path="/transparency"       element={<TransparencyPage />} />
+              <Route path="/clusters"           element={<Navigate to="/" replace />} />
+              <Route path="/clusters/trending"  element={<Navigate to="/" replace />} />
 
               {/* Old links to stories under the newsroom section */}
               <Route path="/newsroom/observatory/:clusterId" element={<OldStoryLink />} />
-              <Route path="/newsroom/*"         element={<Navigate to="/clusters" replace />} />
+              <Route path="/newsroom/*"         element={<Navigate to="/" replace />} />
 
               <Route path="*" element={<NotFound />} />
 

@@ -770,9 +770,9 @@ export default function NarrativeIntelligencePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 lg:px-6 lg:py-8 space-y-4">
 
-      <button onClick={() => navigate("/clusters")} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+      <button onClick={() => navigate("/")} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Observatory
+        Back to stories
       </button>
 
       {loading && <div className="flex items-center justify-center min-h-[50vh]"><RotatingLoader /></div>}
@@ -817,9 +817,9 @@ export default function NarrativeIntelligencePage() {
         <div className="rounded-xl border bg-muted/20 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm font-semibold">Explore more stories</p>
-            <p className="text-xs text-muted-foreground">See how other stories are being covered across 13 Indian publishers.</p>
+            <p className="text-xs text-muted-foreground">See how other stories are being covered.</p>
           </div>
-          <button onClick={() => navigate("/clusters")} className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition whitespace-nowrap shrink-0">
+          <button onClick={() => navigate("/")} className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition whitespace-nowrap shrink-0">
             Browse all stories <ArrowRight className="h-4 w-4" />
           </button>
         </div>
