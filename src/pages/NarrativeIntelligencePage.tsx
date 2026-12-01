@@ -8,10 +8,8 @@ import {
 import { format, parseISO, formatDistanceToNow } from "date-fns"
 import {
   ArrowLeft, ExternalLink, ChevronDown, ChevronUp,
-  AlertCircle, BookOpen, Lock, ArrowRight, FileText,
+  AlertCircle, BookOpen, ArrowRight, FileText,
 } from "lucide-react"
-import { useAuth } from "@/lib/auth"
-import { useFreeCluster } from "@/contexts/FreeClusterContext"
 import {
   getClusterIntelligence,
   type ClusterIntelligence,
@@ -123,9 +121,8 @@ function StoryIdentity({ data }: { data: ClusterIntelligence }) {
     : signals.avg_framing_direction > 0.2  ? "Right-leaning"
     : "Broadly neutral"
 
-  // report_enabled and report_cache come through on identity via getClusterIdentity
-  const reportEnabled = (identity as any).report_enabled === true
-  const hasBrief      = reportEnabled && !!(identity as any).report_cache
+  // The "Export Brief" page was removed on 1 Dec 2026.
+  const hasBrief = false
 
   return (
     <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
@@ -756,25 +753,19 @@ function EvolutionTimeline({ data }: { data: ClusterIntelligence }) {
 export default function NarrativeIntelligencePage() {
   const { clusterId } = useParams<{ clusterId: string }>()
   const navigate      = useNavigate()
-  const { user }      = useAuth()
-  const isLoggedIn    = !!user
-  const { isFree, ready } = useFreeCluster()
 
   const [data,    setData]    = useState<ClusterIntelligence | null>(null)
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState<string | null>(null)
-  const [gated,   setGated]   = useState(false)
   const [brief,   setBrief]   = useState<StoryBriefRow | null>(null)
 
   useEffect(() => {
     if (!clusterId) { setError("No cluster ID provided"); setLoading(false); return }
-    if (!ready) return
-    if (!isLoggedIn && !isFree(clusterId)) { setGated(true); setLoading(false); return }
     Promise.all([getClusterIntelligence(clusterId), getStoryBrief(clusterId).catch(() => null)])
       .then(([r, b]) => { if (!r) setError("Cluster not found"); else { setData(r); setBrief(b) } })
       .catch(e => setError(e.message))
       .finally(() => setLoading(false))
-  }, [clusterId, isLoggedIn, isFree, ready])
+  }, [clusterId])
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 lg:px-6 lg:py-8 space-y-4">
@@ -783,25 +774,6 @@ export default function NarrativeIntelligencePage() {
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Observatory
       </button>
-
-      {gated && (
-        <div className="rounded-xl border border-primary/20 bg-primary/5 p-10 flex flex-col items-center text-center gap-5">
-          <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-            <Lock className="h-6 w-6 text-primary" />
-          </div>
-          <div className="space-y-2 max-w-sm">
-            <p className="text-base font-semibold">Sign up to read this story</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Create a free account to access all story clusters, narrative arcs, publisher silence maps, and framing analysis.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button onClick={() => navigate("/signup")} className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition">Sign up free</button>
-            <button onClick={() => navigate("/login")} className="px-5 py-2.5 rounded-lg border text-sm font-medium text-muted-foreground hover:text-foreground transition">Log in</button>
-          </div>
-          <button onClick={() => navigate("/clusters")} className="text-xs text-muted-foreground hover:text-foreground transition hover:underline underline-offset-4">Browse free stories</button>
-        </div>
-      )}
 
       {loading && <div className="flex items-center justify-center min-h-[50vh]"><RotatingLoader /></div>}
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowRight, Telescope, Newspaper, BarChart3, Eye, ClipboardCheck, Radio } from "lucide-react"
+import { ArrowRight, Telescope, Eye, Radio, Youtube } from "lucide-react"
 import { supabase } from "@/lib/supabase"
 import { getMajorClusters, type ClusterListItem } from "@/lib/api"
 import LifecycleBadge, { momentumText } from "@/components/LifecycleBadge"
@@ -96,12 +96,12 @@ function ClusterCard({ cluster, onClick }: { cluster: Cluster; onClick: () => vo
   )
 }
 
+const PLAIN = "text-muted-foreground bg-muted/50 border-border"
 const sections = [
-  { title: "Article Explorer",  url: "/explorer",     icon: Newspaper,      tag: "Public",      tagClass: "text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-900",  featured: true,  description: "Browse every article with its full signal breakdown. Filter by publisher, topic, or date." },
-  { title: "Intelligence",      url: "/clusters",     icon: Telescope,      tag: "Free preview", tagClass: "text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900",  featured: false, description: "Narrative arcs, framing divergence, and silence maps for every active story." },
-  { title: "Insights",          url: "/insights",     icon: BarChart3,      tag: "Public",      tagClass: "text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-900",  featured: false, description: "Corpus-wide distributions and publisher-level framing patterns." },
-  { title: "Transparency",      url: "/transparency", icon: Eye,            tag: "Public",      tagClass: "text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-900",  featured: false, description: "Every formula, weight, and limitation documented publicly." },
-  { title: "Become a Reviewer", url: "/reviewer",     icon: ClipboardCheck, tag: "Open to all", tagClass: "text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-900",       featured: false, description: "Score articles across five dimensions to help calibrate the model." },
+  { title: "Stories",        url: "/clusters",          icon: Telescope, tag: "All stories", tagClass: PLAIN, featured: true,  description: "Every major story, with how each outlet reported it, who stands where and how it developed." },
+  { title: "Breaking",       url: "/clusters/trending", icon: Radio,     tag: "Last 72 hours", tagClass: PLAIN, featured: false, description: "Stories gaining the most coverage right now." },
+  { title: "Watch",          url: "/watch",             icon: Youtube,   tag: "YouTube",     tagClass: PLAIN, featured: false, description: "How YouTube news channels are covering the same stories." },
+  { title: "How Scry works", url: "/transparency",      icon: Eye,       tag: "Methods",     tagClass: PLAIN, featured: false, description: "How stories are grouped and scored, and the limits of the method." },
 ]
 
 export default function HomePage() {
@@ -316,30 +316,6 @@ export default function HomePage() {
           ))}
         </div>
       )}
-
-      {/* Newsroom CTA */}
-      <div className="rounded-xl border bg-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-        <div className="space-y-1 flex-1">
-          <h3 className="text-sm font-semibold tracking-tight">Built for newsrooms</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-            Real-time narrative intelligence for editors, journalists, and researchers. Surface blind spots before they become editorial problems.
-          </p>
-        </div>
-        <div className="flex flex-col sm:items-end gap-2 shrink-0">
-          <button
-            onClick={() => navigate("/signup")}
-            className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors whitespace-nowrap"
-          >
-            Sign up free <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-          <button
-            onClick={() => navigate("/clusters")}
-            className="flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium hover:bg-muted/50 transition-colors whitespace-nowrap"
-          >
-            See a live example
-          </button>
-        </div>
-      </div>
 
       {/* Explore */}
       <div className="space-y-3">
