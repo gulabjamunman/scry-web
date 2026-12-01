@@ -218,7 +218,6 @@ function StoryRow({ s, videos }: { s: FeedStory; videos: WatchVideo[] }) {
   const sw = swatch(s.dominant_topic)
   return (
     <Link to={`/cluster/${s.id}`} className="group flex items-start gap-3 border-b border-white/[0.06] py-3.5 text-white">
-      <span className="mt-1 h-3 w-3 shrink-0 rounded-sm" style={{ background: sw.bg }} />
       <div className="min-w-0 flex-1 space-y-1">
         <p className="font-extrabold leading-snug tracking-tight text-balance group-hover:underline">{s.title}</p>
         <p className="flex flex-wrap gap-x-2 text-[11px] font-bold text-white/45 tabular-nums">
