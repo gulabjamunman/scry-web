@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { X, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import type { FeedStory } from "@/lib/feed"
-import { FACT_LABEL, factTag, quickFacts, swatch } from "./bold"
+import { FACT_LABEL, SHOT_LABEL, factTag, quickFacts, swatch } from "./bold"
 import ShareButton from "./ShareButton"
 
 const SECONDS = 9
@@ -37,7 +37,8 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
 
   if (!s) return null
   const sw = swatch(s.dominant_topic)
-  const { facts, checked } = quickFacts(s, 3)
+  const shot = s.shots?.[0]
+  const { facts, checked } = quickFacts(s, shot ? 2 : 3)
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Catch up on the top stories"
@@ -68,6 +69,7 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
             <span className="w-fit rounded-full bg-black px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white">● Breaking</span>
           )}
           <h2 className="text-[2rem] font-black leading-[1.02] tracking-tight text-balance">{s.title}</h2>
+          {s.hook && <p className="text-lg font-bold leading-snug">{s.hook}</p>}
           <div className="space-y-3">
             <p className="text-[11px] font-black uppercase tracking-widest opacity-60">{checked ? "The facts" : "The gist"}</p>
             {facts.map((f, n) => (
@@ -82,6 +84,14 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
               </div>
             ))}
           </div>
+          {shot && (
+            <div className="rounded-2xl border-2 border-black bg-black p-3.5 text-white">
+              <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-[#FF6B6B]">
+                Shots fired · {SHOT_LABEL[shot.kind] || shot.kind} @ {shot.outlets.join(", ")}
+              </p>
+              <p className="text-[15px] font-semibold leading-snug">{shot.line}</p>
+            </div>
+          )}
           <p className="text-sm font-bold opacity-75">{s.publisher_count} outlets · {s.article_count} reports</p>
         </div>
 

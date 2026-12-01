@@ -45,7 +45,7 @@ export function quickFacts(s: FeedStory, n = 3): { facts: QuickFact[]; checked: 
     // Keep one flagged claim in view if there is one, so readers see what's not proven.
     let out = facts.slice(0, n)
     const flagged = facts.find(f => rank[f.status] >= 3)
-    if (flagged && !out.includes(flagged)) out = [...out.slice(0, n - 1), flagged]
+    if (n >= 2 && flagged && !out.includes(flagged)) out = [...out.slice(0, n - 1), flagged]
     return { facts: out.map(f => ({ text: f.text, status: f.status, who: f.who_says })), checked: true }
   }
   const text = s.dek || s.summary || ""
@@ -95,8 +95,15 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
   let y = 560 - P - (lines.length - 1) * size * 1.05
   for (const l of lines) { ctx.fillText(l, P, y); y += size * 1.05 }
 
-  const { facts, checked } = quickFacts(s, 3)
+  const shot = s.shots?.[0]
+  const { facts, checked } = quickFacts(s, s.hook && shot ? 1 : s.hook || shot ? 2 : 3)
   y = 560 + 80
+  if (s.hook) {
+    ctx.fillStyle = "#FFFFFF"
+    ctx.font = "800 40px Inter, sans-serif"
+    for (const l of wrap(ctx, s.hook, W - P * 2).slice(0, 3)) { ctx.fillText(l, P, y); y += 52 }
+    y += 34
+  }
   ctx.fillStyle = "#FFFFFF"
   ctx.font = "800 26px Inter, sans-serif"
   ctx.globalAlpha = 0.55
@@ -120,6 +127,17 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
     const fl = wrap(ctx, f.text, W - P * 2).slice(0, 3)
     for (const l of fl) { ctx.fillText(l, P, y + 30); y += 44 }
     y += 30
+  }
+
+  if (shot && y < H - 330) {
+    ctx.fillStyle = "#FF3D3D"
+    ctx.fillRect(P, y, 6, 120)
+    ctx.font = "900 22px Inter, sans-serif"
+    ctx.fillText(`SHOTS FIRED · ${(SHOT_LABEL[shot.kind] || "").toUpperCase()}`, P + 26, y + 22)
+    ctx.fillStyle = "#FFFFFF"
+    ctx.font = "600 32px Inter, sans-serif"
+    let yy = y + 66
+    for (const l of wrap(ctx, shot.line, W - P * 2 - 26).slice(0, 3)) { ctx.fillText(l, P + 26, yy); yy += 42 }
   }
 
   ctx.fillStyle = sw.bg; ctx.fillRect(0, H - 130, W, 130)
@@ -158,4 +176,14 @@ export async function shareStory(s: FeedStory): Promise<"shared" | "downloaded" 
     return "downloaded"
   }
   return "copied"
+}
+
+export const SHOT_LABEL: Record<string, string> = {
+  opinion_as_fact: "Opinion as fact",
+  unsourced: "Says who?",
+  clickbait: "Clickbait",
+  copy_paste: "Copy-paste",
+  missing_context: "Missing context",
+  wrong_number: "Wrong number",
+  contradiction: "Contradiction",
 }

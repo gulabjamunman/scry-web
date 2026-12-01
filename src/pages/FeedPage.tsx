@@ -7,6 +7,7 @@ import { getWatchVideos, fmtViews, type WatchVideo } from "@/lib/watch"
 import { FACT_LABEL, factTag, quickFacts, swatch, type QuickFact } from "@/components/feed/bold"
 import ShareButton from "@/components/feed/ShareButton"
 import CatchUp from "@/components/feed/CatchUp"
+import { BeforeYouShare, CalledOutTally, Hook, ShotsFired } from "@/components/feed/Edge"
 
 // The home page, built for reading fast: the biggest stories first, each cut
 // down to a few checked facts, with unproven claims flagged, a one-minute
@@ -112,6 +113,7 @@ function LeadStory({ s, videos }: { s: FeedStory; videos: WatchVideo[] }) {
           <Link to={`/cluster/${s.id}`} className="hover:underline decoration-4 underline-offset-4">
             <h2 className="text-4xl font-black leading-[0.98] tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">{s.title}</h2>
           </Link>
+          <Hook s={s} className="max-w-xl text-lg sm:text-xl" />
           <p className="text-sm font-bold opacity-75">{plural(s.publisher_count, "outlet")} · {plural(s.article_count, "report")}{videos.length ? ` · ${plural(videos.length, "video")}` : ""}</p>
           <div className="mt-auto flex flex-wrap gap-2">
             <Link to={`/cluster/${s.id}`} className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-black text-white transition-transform hover:translate-x-0.5">
@@ -122,6 +124,8 @@ function LeadStory({ s, videos }: { s: FeedStory; videos: WatchVideo[] }) {
         </div>
         <div className="flex flex-col gap-4 rounded-3xl p-5 text-white sm:p-6" style={{ background: INK }}>
           <Facts s={s} n={3} />
+          <ShotsFired s={s} max={3} />
+          <BeforeYouShare s={s} />
           {s.next?.what && (
             <p className="rounded-2xl px-4 py-3 text-sm font-semibold" style={{ background: PANEL }}>
               <span className="mr-2 text-[10px] font-black uppercase tracking-widest" style={{ color: sw.bg }}>What's next</span>
@@ -166,7 +170,12 @@ function StoryCard({ s, videos, rank, delay = 0 }: { s: FeedStory; videos: Watch
           {v && <Thumb v={v} className="hidden w-28 shrink-0 self-start rounded-xl sm:block" />}
         </div>
       </Link>
-      <div className="flex-1 px-5 pb-4 text-white/85"><Facts s={s} n={3} /></div>
+      <div className="flex-1 space-y-3 px-5 pb-4 text-white/85">
+        <Hook s={s} className="text-[15px] text-white" />
+        <Facts s={s} n={3} />
+        <ShotsFired s={s} max={1} compact />
+        <BeforeYouShare s={s} />
+      </div>
       <div className="flex items-center gap-3 border-t border-white/[0.06] px-5 py-3">
         <OutletStack s={s} />
         <span className="hidden text-[11px] font-bold text-white/45 tabular-nums sm:inline">
@@ -438,6 +447,8 @@ export default function FeedPage() {
                 {top.slice(4).map((s, i) => <StoryCard key={s.id} s={s} rank={i + 5} videos={byStory[s.id] || []} delay={i * 60} />)}
               </div>
             )}
+
+            <CalledOutTally stories={all} />
 
             {more.length > 0 && (
               <section className="space-y-4">

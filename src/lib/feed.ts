@@ -9,10 +9,25 @@ export type FeedFact = {
   who_says: string | null
 }
 
+export type ShotKind = "opinion_as_fact" | "unsourced" | "clickbait" | "copy_paste" | "missing_context" | "wrong_number" | "contradiction"
+
+/** A sarcastic call-out of bad reporting, checked in Python against the article's own words. */
+export type Shot = {
+  kind: ShotKind
+  line: string
+  evidence: string
+  targets: string[]
+  outlets: string[]
+  leans: string[]
+}
+
 export type FeedStory = ClusterListItem & {
   dek?: string | null
   next?: { what: string; when: string } | null
   facts?: FeedFact[]
+  hook?: string | null
+  shots?: Shot[]
+  share_qs?: { q: string; a: string }[]
 }
 
 const COLS = `
@@ -74,13 +89,15 @@ export async function withBriefs(stories: FeedStory[]): Promise<FeedStory[]> {
   if (!stories.length) return stories
   const { data, error } = await supabase
     .from("story_clusters")
-    .select("id, dek:story_brief->>dek, title_b:story_brief->>title, next:story_brief->next, facts:story_brief->facts")
+    .select("id, dek:story_brief->>dek, title_b:story_brief->>title, next:story_brief->next, facts:story_brief->facts, hook:story_brief->>hook, shots:story_brief->shots_fired, share_qs:story_brief->before_you_share")
     .in("id", stories.map(s => s.id))
   if (error || !data) return stories
-  const by = new Map((data as { id: string; dek: string | null; title_b: string | null; next: FeedStory["next"]; facts: FeedFact[] | null }[]).map(r => [r.id, r]))
+  const by = new Map((data as { id: string; dek: string | null; title_b: string | null; next: FeedStory["next"]; facts: FeedFact[] | null; hook: string | null; shots: Shot[] | null; share_qs: FeedStory["share_qs"] | null }[]).map(r => [r.id, r]))
   return stories.map(s => {
     const b = by.get(s.id)
-    return b ? { ...s, title: b.title_b || s.title, dek: b.dek, next: b.next ?? null, facts: Array.isArray(b.facts) ? b.facts : [] } : s
+    return b ? { ...s, title: b.title_b || s.title, dek: b.dek, next: b.next ?? null, facts: Array.isArray(b.facts) ? b.facts : [],
+      hook: b.hook || null, shots: Array.isArray(b.shots) ? b.shots : [],
+      share_qs: Array.isArray(b.share_qs) ? b.share_qs : [] } : s
   })
 }
 
