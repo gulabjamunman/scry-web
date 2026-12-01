@@ -38,6 +38,9 @@ export type StoryBrief = {
   coverage_parts: string[]
   articles: Record<string, { type: ArticleType; part: string | null }>
   leans: Record<string, Lean>
+  hook?: string | null
+  shots_fired?: import("@/lib/feed").Shot[]
+  before_you_share?: { q: string; a: string; citations: string[] }[]
   source_count: number
   text_count: number
 }

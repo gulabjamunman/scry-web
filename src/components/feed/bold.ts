@@ -3,18 +3,38 @@
 import type { FeedFact, FeedStory } from "@/lib/feed"
 
 // Topic colours carry no meaning about lean; they only tell topics apart.
-export const SWATCHES = [
-  { bg: "#C6FF3D", fg: "#0B0B0F" }, // lime
-  { bg: "#FF3D8B", fg: "#FFFFFF" }, // pink
-  { bg: "#3DE0FF", fg: "#0B0B0F" }, // cyan
-  { bg: "#FF7A1A", fg: "#0B0B0F" }, // orange
-  { bg: "#9B6BFF", fg: "#FFFFFF" }, // violet
-  { bg: "#FFD23D", fg: "#0B0B0F" }, // yellow
-]
+// Known topics get a fixed colour each so no two share one.
+const C = {
+  lime:    { bg: "#C6FF3D", fg: "#0B0B0F" },
+  pink:    { bg: "#FF3D8B", fg: "#FFFFFF" },
+  cyan:    { bg: "#3DE0FF", fg: "#0B0B0F" },
+  orange:  { bg: "#FF7A1A", fg: "#0B0B0F" },
+  violet:  { bg: "#9B6BFF", fg: "#FFFFFF" },
+  yellow:  { bg: "#FFD23D", fg: "#0B0B0F" },
+  mint:    { bg: "#3DFFB0", fg: "#0B0B0F" },
+  blue:    { bg: "#4D8BFF", fg: "#FFFFFF" },
+  magenta: { bg: "#E04DFF", fg: "#FFFFFF" },
+  peach:   { bg: "#FFB38A", fg: "#0B0B0F" },
+  teal:    { bg: "#14C8B4", fg: "#0B0B0F" },
+  lilac:   { bg: "#D2C2FF", fg: "#0B0B0F" },
+  sand:    { bg: "#E8D9A8", fg: "#0B0B0F" },
+  rose:    { bg: "#FF9EC4", fg: "#0B0B0F" },
+}
+export const SWATCHES = Object.values(C)
+const NONE = { bg: "#B8B8C4", fg: "#0B0B0F" }
+const TOPIC: Record<string, { bg: string; fg: string }> = {
+  politics: C.orange, economy: C.cyan, business: C.blue, judiciary: C.violet, "law & justice": C.violet,
+  crime: C.pink, "foreign policy": C.lime, world: C.mint, "social issues": C.yellow, entertainment: C.magenta,
+  sports: C.peach, technology: C.teal, science: C.lilac, health: C.rose, environment: C.mint,
+  education: C.lilac, defence: C.sand, defense: C.sand,
+}
 export function swatch(topic?: string | null) {
-  if (!topic) return SWATCHES[0]
+  if (!topic) return NONE
+  const k = topic.trim().toLowerCase()
+  if (TOPIC[k]) return TOPIC[k]
+  if (k === "news" || k === "general" || k === "other") return NONE
   let h = 0
-  for (const c of topic) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0
   return SWATCHES[h % SWATCHES.length]
 }
 

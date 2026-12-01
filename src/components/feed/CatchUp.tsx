@@ -84,6 +84,17 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
               </div>
             ))}
           </div>
+          {!checked && (s.headlines?.length || 0) >= 2 && (
+            <div className="space-y-2">
+              <p className="text-[11px] font-black uppercase tracking-widest opacity-60">How outlets are headlining it</p>
+              {s.headlines!.slice(0, 3).map(h => (
+                <div key={h.outlet} className="rounded-2xl bg-black/85 p-3 text-white">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-white/50">{h.outlet}</p>
+                  <p className="text-[14px] font-semibold leading-snug">“{h.headline}”</p>
+                </div>
+              ))}
+            </div>
+          )}
           {shot && (
             <div className="rounded-2xl border-2 border-black bg-black p-3.5 text-white">
               <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-[#FF6B6B]">

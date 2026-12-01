@@ -20,6 +20,10 @@ import {
 } from "@/lib/api"
 import { getStoryBrief, type StoryBriefRow } from "@/lib/storyBrief"
 import StoryBriefView from "@/components/story/StoryBriefView"
+import StoryHero from "@/components/story/StoryHero"
+import PageTop from "@/components/PageTop"
+import OutletLineup from "@/components/story/OutletLineup"
+import { ReportsPerDay, OutletFraming } from "@/components/story/StoryNumbers"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Publisher colours
@@ -125,7 +129,7 @@ function StoryIdentity({ data }: { data: ClusterIntelligence }) {
   const hasBrief = false
 
   return (
-    <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm overflow-hidden">
 
       {/* Top strip */}
       <div className="flex items-center justify-between px-6 py-2.5 border-b bg-muted/30">
@@ -257,7 +261,7 @@ function NarrativeArcSection_({ arc, articles, generated_at }: {
     })
   })
   return (
-    <div className="rounded-xl border bg-card shadow-sm overflow-hidden">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm overflow-hidden">
       <div className="flex items-center gap-3 px-6 py-3.5 border-b bg-muted/20">
         <BookOpen className="h-4 w-4 text-primary shrink-0" />
         <div>
@@ -314,7 +318,7 @@ function NarrativeArcBlock({ identity, articles }: {
 }) {
   if (identity.article_count < 2) {
     return (
-      <div className="rounded-xl border bg-card shadow-sm p-6">
+      <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6">
         <div className="flex items-center gap-3 text-muted-foreground">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <p className="text-sm">
@@ -329,7 +333,7 @@ function NarrativeArcBlock({ identity, articles }: {
     // Arcs are written from scored articles only, so say what the story is waiting for.
     const scored = articles.filter(a => a.ai_framing_direction !== null).length
     return (
-      <div className="rounded-xl border bg-card shadow-sm p-6">
+      <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6">
         <div className="flex items-center gap-3">
           <RotatingLoader />
           <p className="text-sm text-muted-foreground">
@@ -362,7 +366,7 @@ function NarrativeLandscape({ articles }: { articles: ClusterArticle[] }) {
     const neutral = analyzed.filter(a => Math.abs(a.ai_framing_direction ?? 0) <= 0.15).length
     const right   = analyzed.filter(a => (a.ai_framing_direction ?? 0) > 0.15).length
     return (
-      <div className="rounded-xl border bg-card shadow-sm p-6 space-y-4">
+      <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6 space-y-4">
         <div>
           <p className="text-sm font-semibold mb-0.5">Narrative Composition</p>
           <p className="text-xs text-muted-foreground">Scatter plot requires 9+ analyzed articles. Framing breakdown shown below.</p>
@@ -394,7 +398,7 @@ function NarrativeLandscape({ articles }: { articles: ClusterArticle[] }) {
   )
 
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-6 space-y-4">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6 space-y-4">
       <div>
         <p className="text-sm font-semibold mb-0.5">Narrative Landscape</p>
         <p className="text-xs text-muted-foreground leading-relaxed">
@@ -455,7 +459,7 @@ function NarrativeLandscape({ articles }: { articles: ClusterArticle[] }) {
 
 function CoverageMap({ stats, silent }: { stats: ClusterPublisherStat[]; silent: string[] }) {
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-6 space-y-4">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6 space-y-4">
       <div>
         <p className="text-sm font-semibold mb-0.5">Coverage Map</p>
         <p className="text-xs text-muted-foreground">
@@ -547,7 +551,7 @@ function NarrativeSignals({ data }: { data: ClusterIntelligence }) {
     { label: "Avg context score",      value: signals.avg_context_score,     note: "How well articles provide background, comparative data, and independent sourcing.", colorClass: "text-green-600 dark:text-green-400" },
   ]
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-6 space-y-6">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6 space-y-6">
       <div>
         <p className="text-sm font-semibold mb-0.5">Narrative Signals</p>
         <p className="text-xs text-muted-foreground leading-relaxed">Aggregate psychological and epistemic signals across the full story corpus.</p>
@@ -682,7 +686,7 @@ function ArticleComparison({ articles }: { articles: ClusterArticle[] }) {
     { key: "ai_fact_ratio",         label: "Fact ratio" },
   ]
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-6 space-y-4">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6 space-y-4">
       <div>
         <p className="text-sm font-semibold mb-0.5">Article Comparison</p>
         <p className="text-xs text-muted-foreground">
@@ -713,7 +717,7 @@ function ArticleComparison({ articles }: { articles: ClusterArticle[] }) {
 function EvolutionTimeline({ data }: { data: ClusterIntelligence }) {
   if (!data.has_timeline) return null
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-6 space-y-4">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-6 space-y-4">
       <div>
         <p className="text-sm font-semibold mb-0.5">Narrative Evolution</p>
         <p className="text-xs text-muted-foreground leading-relaxed">How framing and intensity shifted as this story developed.</p>
@@ -768,17 +772,14 @@ export default function NarrativeIntelligencePage() {
   }, [clusterId])
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 lg:px-6 lg:py-8 space-y-4">
+    <div className="mx-auto max-w-5xl space-y-10 px-4 py-6 lg:px-6 lg:py-8">
 
-      <button onClick={() => navigate("/")} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Back to stories
-      </button>
+      <PageTop back={{ href: "/", label: "All stories" }} to="watch" />
 
-      {loading && <div className="flex items-center justify-center min-h-[50vh]"><RotatingLoader /></div>}
+      {loading && <div className="flex min-h-[50vh] items-center justify-center"><RotatingLoader /></div>}
 
       {error && (
-        <div className="flex items-center gap-3 rounded-xl border bg-card p-6 text-sm text-muted-foreground">
+        <div className="flex items-center gap-3 rounded-2xl bg-card p-6 text-sm font-semibold text-muted-foreground">
           <AlertCircle className="h-4 w-4 shrink-0 text-destructive" />
           {error}
         </div>
@@ -786,43 +787,21 @@ export default function NarrativeIntelligencePage() {
 
       {data && (
         <>
-          {brief ? (
-            <>
-              <StoryBriefView brief={brief.brief} identity={data.identity} articles={data.articles} generatedAt={brief.generated_at} />
-              <div className="pt-8">
-                <h2 className="text-xl font-bold tracking-tight">Scores and data</h2>
-                <p className="text-sm text-muted-foreground">Scry's framing and language scores for the reports in this story.</p>
-              </div>
-            </>
-          ) : (
-            <>
-              <StoryIdentity data={data} />
-              <NarrativeArcBlock identity={data.identity} articles={data.articles} />
-            </>
-          )}
-          <NarrativeLandscape articles={data.articles} />
-          <CoverageMap stats={data.publisher_stats} silent={data.identity.publishers_silent} />
-          <NarrativeSignals data={data} />
-          <ArticleComparison articles={data.articles} />
-          <EvolutionTimeline data={data} />
-          <div className="flex justify-between items-center py-4 border-t text-xs text-muted-foreground font-mono">
-            <span>SCRY Narrative Observatory</span>
-            <span>{clusterId?.slice(0, 12).toUpperCase()}</span>
-            <span>{data.identity.article_count} signals</span>
-          </div>
-        </>
-      )}
-
-      {data && (
-        <div className="rounded-xl border bg-muted/20 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-sm font-semibold">Explore more stories</p>
-            <p className="text-xs text-muted-foreground">See how other stories are being covered.</p>
-          </div>
-          <button onClick={() => navigate("/")} className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition whitespace-nowrap shrink-0">
-            Browse all stories <ArrowRight className="h-4 w-4" />
+          <StoryHero identity={data.identity} articles={data.articles} brief={brief?.brief ?? null} generatedAt={brief?.generated_at ?? null} />
+          <OutletLineup articles={data.articles} silent={data.identity.publishers_silent || []} leans={brief?.brief.leans} />
+          {brief
+            ? <StoryBriefView brief={brief.brief} identity={data.identity} articles={data.articles} generatedAt={brief.generated_at} showHeader={false} />
+            : data.identity.narrative_arc ? <NarrativeArcBlock identity={data.identity} articles={data.articles} /> : null}
+          <section className="space-y-4">
+            <h2 className="text-3xl font-black tracking-[-0.03em] sm:text-4xl">The numbers<span className="text-x-cyan">.</span></h2>
+            <ReportsPerDay articles={data.articles} />
+            <OutletFraming stats={data.publisher_stats} total={data.articles.length} />
+          </section>
+          <button onClick={() => navigate("/")}
+            className="mx-auto flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-black text-primary-foreground transition-transform active:scale-95">
+            More stories <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
+        </>
       )}
 
     </div>

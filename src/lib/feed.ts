@@ -28,6 +28,25 @@ export type FeedStory = ClusterListItem & {
   hook?: string | null
   shots?: Shot[]
   share_qs?: { q: string; a: string }[]
+  /** Latest headline from each outlet covering it (newest first). */
+  headlines?: { outlet: string; headline: string; at: string }[]
+}
+
+/** Adds each story's latest headline per outlet, in one query. */
+export async function withHeadlines(stories: FeedStory[]): Promise<FeedStory[]> {
+  if (!stories.length) return stories
+  const { data, error } = await supabase.from("articles")
+    .select("story_cluster_id, publisher_name, headline, publication_datetime")
+    .in("story_cluster_id", stories.map(s => s.id))
+    .order("publication_datetime", { ascending: false })
+    .limit(400)
+  if (error || !data) return stories
+  const by: Record<string, { outlet: string; headline: string; at: string }[]> = {}
+  for (const r of data as { story_cluster_id: string; publisher_name: string; headline: string; publication_datetime: string }[]) {
+    const list = (by[r.story_cluster_id] ??= [])
+    if (r.headline && !list.some(h => h.outlet === r.publisher_name)) list.push({ outlet: r.publisher_name, headline: r.headline, at: r.publication_datetime })
+  }
+  return stories.map(s => ({ ...s, headlines: by[s.id] || [] }))
 }
 
 const COLS = `
@@ -118,7 +137,7 @@ export async function getFeed(moreLimit = 40): Promise<Feed> {
   }
   const shown = new Set([...breaking, ...top].map(s => s.id))
   const more = recent.filter(s => !shown.has(s.id)).slice(0, moreLimit)
-  const [b, t, m] = await Promise.all([withBriefs(breaking), withBriefs(top), withBriefs(more)])
+  const [b, t, m] = await Promise.all([withBriefs(breaking).then(withHeadlines), withBriefs(top).then(withHeadlines), withBriefs(more)])
   return { breaking: b, top: t, more: m }
 }
 

@@ -7,6 +7,7 @@ import { getWatchVideos, fmtViews, type WatchVideo } from "@/lib/watch"
 import { FACT_LABEL, factTag, quickFacts, swatch, type QuickFact } from "@/components/feed/bold"
 import ShareButton from "@/components/feed/ShareButton"
 import CatchUp from "@/components/feed/CatchUp"
+import PageTop from "@/components/PageTop"
 import { BeforeYouShare, CalledOutTally, Hook, ShotsFired } from "@/components/feed/Edge"
 
 // The home page, built for reading fast: the biggest stories first, each cut
@@ -58,6 +59,25 @@ function Facts({ s, n = 3, dark = true }: { s: FeedStory; n?: number; dark?: boo
     <div className="space-y-2">
       <p className={`text-[10px] font-black uppercase tracking-[0.2em] ${dark ? "text-white/40" : "opacity-60"}`}>{checked ? "The facts" : "The gist"}</p>
       <ul className="space-y-2">{facts.map((f, i) => <FactLine key={i} f={f} dark={dark} />)}</ul>
+    </div>
+  )
+}
+
+/** How a few outlets headlined it: the quickest way to see the difference. */
+function Headlines({ s, n = 3, dark = true }: { s: FeedStory; n?: number; dark?: boolean }) {
+  const hs = (s.headlines || []).slice(0, n)
+  if (hs.length < 2) return null
+  return (
+    <div className="space-y-2">
+      <p className={`text-[10px] font-black uppercase tracking-[0.2em] ${dark ? "text-white/40" : "opacity-60"}`}>How outlets are headlining it</p>
+      <ul className="space-y-2">
+        {hs.map(h => (
+          <li key={h.outlet} className="text-[14px] leading-snug">
+            <span className="mr-1.5 text-[10px] font-black uppercase tracking-wider text-white/50">{h.outlet}</span>
+            <span className="font-semibold">“{h.headline}”</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -124,6 +144,7 @@ function LeadStory({ s, videos }: { s: FeedStory; videos: WatchVideo[] }) {
         </div>
         <div className="flex flex-col gap-4 rounded-3xl p-5 text-white sm:p-6" style={{ background: INK }}>
           <Facts s={s} n={3} />
+          {!s.facts?.length && <Headlines s={s} n={4} />}
           <ShotsFired s={s} max={3} />
           <BeforeYouShare s={s} />
           {s.next?.what && (
@@ -173,6 +194,7 @@ function StoryCard({ s, videos, rank, delay = 0 }: { s: FeedStory; videos: Watch
       <div className="flex-1 space-y-3 px-5 pb-4 text-white/85">
         <Hook s={s} className="text-[15px] text-white" />
         <Facts s={s} n={3} />
+        {!s.facts?.length && <Headlines s={s} n={3} />}
         <ShotsFired s={s} max={1} compact />
         <BeforeYouShare s={s} />
       </div>
@@ -196,7 +218,6 @@ function StoryRow({ s, videos }: { s: FeedStory; videos: WatchVideo[] }) {
   const sw = swatch(s.dominant_topic)
   return (
     <Link to={`/cluster/${s.id}`} className="group flex items-start gap-3 border-b border-white/[0.06] py-3.5 text-white">
-      <span className="mt-1 h-3 w-3 shrink-0 rounded-sm" style={{ background: sw.bg }} />
       <div className="min-w-0 flex-1 space-y-1">
         <p className="font-extrabold leading-snug tracking-tight text-balance group-hover:underline">{s.title}</p>
         <p className="flex flex-wrap gap-x-2 text-[11px] font-bold text-white/45 tabular-nums">
@@ -335,8 +356,10 @@ export default function FeedPage() {
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 lg:px-8 lg:py-10">
 
+        <PageTop to="watch" />
+
         {/* Masthead */}
-        <header className="space-y-6">
+        <header className="-mt-4 space-y-6">
           <h1 className="text-[3.25rem] font-black leading-[0.9] tracking-[-0.045em] sm:text-7xl lg:text-8xl">
             The news.<br />
             <span className="text-[#C6FF3D]">No filler.</span>

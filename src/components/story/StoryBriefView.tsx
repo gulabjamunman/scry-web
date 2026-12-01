@@ -83,10 +83,10 @@ function Tag({ children }: { children: React.ReactNode }) {
 
 function Section({ id, title, sub, children }: { id: string; title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-16 space-y-3 pt-6">
+    <section id={id} className="scroll-mt-32 space-y-4 pt-10">
       <div>
-        <h2 className="text-xl font-bold tracking-tight">{title}</h2>
-        {sub && <p className="text-sm text-muted-foreground">{sub}</p>}
+        <h2 className="text-3xl font-black tracking-[-0.03em]">{title}<span className="text-x-lime">.</span></h2>
+        {sub && <p className="mt-1 text-sm font-semibold text-muted-foreground">{sub}</p>}
       </div>
       {children}
     </section>
@@ -122,15 +122,15 @@ function Glyph({ p }: { p: Position }) {
 }
 
 const FACT_LABEL: Record<FactStatus, string> = {
-  widely_reported: "Widely reported", official: "Official", single_source: "One source",
-  unconfirmed: "Unconfirmed", allegation: "Allegation",
+  widely_reported: "Confirmed", official: "Official", single_source: "One source",
+  unconfirmed: "Unverified", allegation: "Claim, not proven",
 }
 const FACT_STYLE: Record<FactStatus, string> = {
-  widely_reported: "bg-primary text-primary-foreground border-primary",
-  official: "border-primary text-primary",
-  single_source: "border-border text-muted-foreground",
-  unconfirmed: "border-dashed border-muted-foreground text-muted-foreground",
-  allegation: "border-dashed border-muted-foreground text-muted-foreground",
+  widely_reported: "bg-x-lime text-black border-transparent font-black",
+  official: "bg-x-cyan text-black border-transparent font-black",
+  single_source: "bg-x-yellow text-black border-transparent font-black",
+  unconfirmed: "bg-x-orange text-black border-transparent font-black",
+  allegation: "bg-x-pink text-white border-transparent font-black",
 }
 const CERTAINTY_LABEL: Record<Certainty, string> = {
   in_document: "In the document", projection: "Projection", argued: "Argument",
@@ -152,7 +152,7 @@ function Header({ brief, identity, articles, generatedAt }: {
   const pct = (v: number) => `${(v / Math.max(known, 1)) * 100}%`
 
   return (
-    <div className="rounded-xl border bg-card shadow-sm p-5 sm:p-6 space-y-4">
+    <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] shadow-sm p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         {identity.dominant_topic && <span className="rounded-full border bg-background px-2 py-0.5">{identity.dominant_topic}</span>}
         {brief.status === "ongoing" ? (
@@ -233,7 +233,7 @@ function ShortVersion({ brief }: { brief: StoryBrief }) {
         aria-label="Story cards"
       >
         {brief.cards.map((c, i) => (
-          <article key={i} className="snap-start shrink-0 basis-[86%] sm:basis-[62%] min-w-0 rounded-xl border bg-card p-4 sm:p-5 shadow-sm">
+          <article key={i} className="snap-start shrink-0 basis-[86%] sm:basis-[62%] min-w-0 rounded-2xl bg-card ring-1 ring-white/[0.06] p-4 sm:p-5 shadow-sm">
             <p className="font-mono text-[11px] text-muted-foreground">{i + 1} of {brief.cards.length}</p>
             <h3 className="mt-1 mb-2 text-lg font-semibold">{c.heading}</h3>
             <div className="space-y-2 text-[15px] leading-relaxed">
@@ -379,7 +379,7 @@ function Actors({ brief }: { brief: StoryBrief }) {
         {list.map(a => {
           const qa = a.quote?.citation ? src[a.quote.citation] : null
           return (
-            <div key={a.name} className="flex min-w-0 flex-col gap-2 rounded-xl border bg-card p-4">
+            <div key={a.name} className="flex min-w-0 flex-col gap-2 rounded-2xl bg-card ring-1 ring-white/[0.06] p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-semibold">{a.name}</p>
@@ -478,7 +478,7 @@ function Views({ brief }: { brief: StoryBrief }) {
     <Section id="args" title="The arguments" sub="Each view in the form its own supporters would accept as fair. Kept to similar length. Order shuffles on each visit.">
       <div className={`grid gap-2.5 ${views.length >= 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
         {views.map((v, i) => (
-          <div key={i} className="min-w-0 rounded-xl border bg-card p-4">
+          <div key={i} className="min-w-0 rounded-2xl bg-card ring-1 ring-white/[0.06] p-4">
             <h3 className="font-semibold">{v.label}</h3>
             <p className="mb-2 text-xs text-muted-foreground">Held by: {v.held_by}</p>
             <ul className="list-disc space-y-1.5 pl-4 text-sm leading-relaxed">
@@ -558,13 +558,13 @@ function Unknowns({ brief }: { brief: StoryBrief }) {
     <Section id="unknown" title="Not yet known">
       <div className="grid gap-2.5 sm:grid-cols-2">
         {brief.unknowns?.length > 0 && (
-          <div className="rounded-xl border bg-card p-4">
+          <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] p-4">
             <h3 className="mb-1.5 text-sm font-semibold">Open questions</h3>
             <ul className="list-disc space-y-1 pl-4 text-sm">{brief.unknowns.map((u, i) => <li key={i}>{u}</li>)}</ul>
           </div>
         )}
         {brief.watch?.length > 0 && (
-          <div className="rounded-xl border bg-card p-4">
+          <div className="rounded-2xl bg-card ring-1 ring-white/[0.06] p-4">
             <h3 className="mb-1.5 text-sm font-semibold">What to watch</h3>
             <ul className="space-y-1 text-sm">
               {brief.watch.map((w, i) => <li key={i}><span className="font-mono text-xs text-muted-foreground">{w.when}</span> · {w.what}</li>)}
@@ -591,7 +591,7 @@ function Coverage({ brief, articles, silent }: { brief: StoryBrief; articles: Cl
   const max = Math.max(1, ...outlets.flatMap(o => Object.values(counts[o])))
   return (
     <Section id="coverage" title="Who covered what" sub="Reports per outlet on each part of the story.">
-      <div className="overflow-x-auto rounded-xl border bg-card">
+      <div className="overflow-x-auto rounded-2xl bg-card ring-1 ring-white/[0.06]">
         <table className="w-full min-w-[520px] text-xs tabular-nums">
           <thead>
             <tr className="border-b text-muted-foreground">
@@ -644,7 +644,7 @@ function AllSources({ brief, articles }: { brief: StoryBrief; articles: ClusterA
         <Pill on={ty === "all"} onClick={() => setTy("all")}>All {articles.length}</Pill>
         {present.map(t => <Pill key={t} on={ty === t} onClick={() => setTy(t)}>{TYPE_LABEL[t]}</Pill>)}
       </div>
-      <div className="divide-y rounded-xl border bg-card">
+      <div className="divide-y rounded-2xl bg-card ring-1 ring-white/[0.06]">
         {shown.map(a => (
           <div key={a.id} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 px-3 py-2.5">
             <div className="space-y-1">
@@ -698,8 +698,8 @@ const NAV = [
   ["unknown", "Not yet known"], ["coverage", "Coverage"], ["sources", "Sources"],
 ] as const
 
-export default function StoryBriefView({ brief, identity, articles, generatedAt }: {
-  brief: StoryBrief; identity: ClusterIdentity; articles: ClusterArticle[]; generatedAt: string | null
+export default function StoryBriefView({ brief, identity, articles, generatedAt, showHeader = true }: {
+  brief: StoryBrief; identity: ClusterIdentity; articles: ClusterArticle[]; generatedAt: string | null; showHeader?: boolean
 }) {
   const sources = useMemo(() => Object.fromEntries(articles.map(a => [a.id, a])), [articles])
   const has: Record<string, boolean> = {
@@ -711,11 +711,11 @@ export default function StoryBriefView({ brief, identity, articles, generatedAt 
   return (
     <SourcesCtx.Provider value={sources}>
       <div className="space-y-2">
-        <Header brief={brief} identity={identity} articles={articles} generatedAt={generatedAt} />
+        {showHeader && <Header brief={brief} identity={identity} articles={articles} generatedAt={generatedAt} />}
         <nav aria-label="Sections"
-          className="sticky top-0 z-10 -mx-4 flex gap-1 overflow-x-auto border-b bg-background/95 px-4 py-2 backdrop-blur [scrollbar-width:none] lg:-mx-6 lg:px-6">
+          className="sticky top-0 z-10 -mx-4 flex gap-1.5 overflow-x-auto border-b border-white/[0.06] bg-background/90 px-4 py-2.5 backdrop-blur-md [scrollbar-width:none] lg:-mx-6 lg:px-6">
           {NAV.filter(([id]) => has[id]).map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-2.5 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+            <a key={id} href={`#${id}`} className="shrink-0 rounded-full bg-card px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-muted-foreground hover:bg-primary hover:text-primary-foreground">
               {label}
             </a>
           ))}
