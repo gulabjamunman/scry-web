@@ -104,7 +104,7 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
   ctx.font = "900 34px Inter, sans-serif"
   ctx.fillText("SCRY", P, P + 20)
   ctx.font = "700 26px Inter, sans-serif"
-  const tag = (s.dominant_topic || "News").toUpperCase()
+  const tag = (s.dominant_topic || "").toUpperCase()
   ctx.fillText(tag, W - P - ctx.measureText(tag).width, P + 18)
 
   let size = 78

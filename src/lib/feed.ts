@@ -1,6 +1,7 @@
 // Data for the home feed: breaking and major stories up front, other recent
 // stories below, YouTube videos mixed in, and search across all of it.
 import { supabase } from "@/lib/supabase"
+import { cleanHeadline } from "@/lib/headline"
 import { getMajorClusters, type ClusterListItem } from "@/lib/api"
 
 export type FeedFact = {
@@ -44,7 +45,7 @@ export async function withHeadlines(stories: FeedStory[]): Promise<FeedStory[]> 
   const by: Record<string, { outlet: string; headline: string; at: string }[]> = {}
   for (const r of data as { story_cluster_id: string; publisher_name: string; headline: string; publication_datetime: string }[]) {
     const list = (by[r.story_cluster_id] ??= [])
-    if (r.headline && !list.some(h => h.outlet === r.publisher_name)) list.push({ outlet: r.publisher_name, headline: r.headline, at: r.publication_datetime })
+    if (r.headline && !list.some(h => h.outlet === r.publisher_name)) list.push({ outlet: r.publisher_name, headline: cleanHeadline(r.headline), at: r.publication_datetime })
   }
   return stories.map(s => ({ ...s, headlines: by[s.id] || [] }))
 }
@@ -61,7 +62,7 @@ const RANK_COLS = `${COLS}, importance_score, importance_tier, lifecycle, import
 function toStory(r: any): FeedStory {
   return {
     id: r.id,
-    title: r.title || "Untitled story",
+    title: cleanHeadline(r.title) || "Untitled story",
     summary: r.summary || null,
     dominant_topic: r.dominant_topic || null,
     first_seen: r.first_seen,
@@ -114,7 +115,7 @@ export async function withBriefs(stories: FeedStory[]): Promise<FeedStory[]> {
   const by = new Map((data as { id: string; dek: string | null; title_b: string | null; next: FeedStory["next"]; facts: FeedFact[] | null; hook: string | null; shots: Shot[] | null; share_qs: FeedStory["share_qs"] | null }[]).map(r => [r.id, r]))
   return stories.map(s => {
     const b = by.get(s.id)
-    return b ? { ...s, title: b.title_b || s.title, dek: b.dek, next: b.next ?? null, facts: Array.isArray(b.facts) ? b.facts : [],
+    return b ? { ...s, title: cleanHeadline(b.title_b) || s.title, dek: b.dek, next: b.next ?? null, facts: Array.isArray(b.facts) ? b.facts : [],
       hook: b.hook || null, shots: Array.isArray(b.shots) ? b.shots : [],
       share_qs: Array.isArray(b.share_qs) ? b.share_qs : [] } : s
   })

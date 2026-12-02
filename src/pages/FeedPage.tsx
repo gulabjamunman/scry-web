@@ -181,7 +181,7 @@ function StoryCard({ s, videos, rank, delay = 0 }: { s: FeedStory; videos: Watch
           {rank != null && (
             <span className="grid h-6 min-w-6 place-items-center rounded-md px-1 text-xs" style={{ background: sw.bg, color: sw.fg }}>{rank}</span>
           )}
-          <span style={{ color: sw.bg }}>{s.dominant_topic || "News"}</span>
+          {s.dominant_topic && <span style={{ color: sw.bg }}>{s.dominant_topic}</span>}
           {s.lifecycle === "breaking" && <span className="rounded bg-red-500 px-1.5 py-px text-white">Breaking</span>}
           {s.lifecycle === "developing" && <span className="text-white/50">Developing</span>}
           <span className="ml-auto font-bold normal-case tracking-normal text-white/40">{ago(s.last_seen)}</span>

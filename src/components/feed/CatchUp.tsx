@@ -56,7 +56,7 @@ export default function CatchUp({ stories, onClose }: { stories: FeedStory[]; on
           ))}
         </div>
         <div className="flex items-center justify-between px-4 pt-3 text-xs font-black uppercase tracking-widest">
-          <span>{i + 1}/{stories.length} · {s.dominant_topic || "News"}</span>
+          <span>{i + 1}/{stories.length}{s.dominant_topic ? ` · ${s.dominant_topic}` : ""}</span>
           <button onClick={onClose} aria-label="Close" className="rounded-full p-1.5 hover:bg-black/10"><X className="h-5 w-5" /></button>
         </div>
 
