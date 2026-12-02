@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react"
+import { cleanHeadline } from "@/lib/headline"
 import { useParams, useNavigate } from "react-router-dom"
 import {
   ScatterChart, Scatter, XAxis, YAxis, ZAxis,
@@ -166,7 +167,7 @@ function StoryIdentity({ data }: { data: ClusterIntelligence }) {
       </div>
 
       <div className="p-6 space-y-4">
-        <h1 className="text-2xl font-bold tracking-tight leading-snug">{identity.title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight leading-snug">{cleanHeadline(identity.title)}</h1>
 
         {identity.summary && (
           <p className="text-sm text-muted-foreground leading-relaxed border-l-2 border-primary/30 pl-3 italic">
@@ -294,7 +295,7 @@ function NarrativeArcSection_({ arc, articles, generated_at }: {
                       </span>
                     </div>
                     <p className="text-xs text-foreground leading-snug mt-0.5">
-                      {article.headline}
+                      {cleanHeadline(article.headline)}
                       {article.url && (
                         <a href={article.url} target="_blank" rel="noopener noreferrer"
                           className="ml-1.5 text-primary hover:underline inline-flex items-center gap-0.5">
@@ -421,7 +422,7 @@ function NarrativeLandscape({ articles }: { articles: ClusterArticle[] }) {
             return (
               <div className="rounded-lg border bg-card shadow-lg p-3 text-xs max-w-[240px] space-y-1.5">
                 <p className="font-semibold text-sm" style={{ color: pubColor(a.publisher_name) }}>{a.publisher_name}</p>
-                <p className="text-foreground leading-snug">{a.headline.slice(0, 100)}{a.headline.length > 100 ? "…" : ""}</p>
+                <p className="text-foreground leading-snug">{cleanHeadline(a.headline).slice(0, 100)}{cleanHeadline(a.headline).length > 100 ? "…" : ""}</p>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-muted-foreground pt-1 border-t">
                   <span>Framing</span><span className="font-mono font-semibold text-foreground">{a.ai_framing_direction?.toFixed(3)}</span>
                   <span>Intensity</span><span className="font-mono font-semibold text-foreground">{a.ai_language_intensity?.toFixed(3)}</span>
@@ -611,7 +612,7 @@ function ArticleCard({ article, index }: { article: ClusterArticle; index: numbe
             {article.likely_syndicated && <span className="text-xs px-1.5 py-0.5 rounded border text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30">Wire</span>}
             {article.review_count > 0 && <span className="text-xs px-1.5 py-0.5 rounded border text-green-600 dark:text-green-400 border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/30">{article.review_count} review{article.review_count > 1 ? "s" : ""}</span>}
           </div>
-          <p className="text-sm font-medium leading-snug">{article.headline}</p>
+          <p className="text-sm font-medium leading-snug">{cleanHeadline(article.headline)}</p>
           <div className="flex items-center gap-3 flex-wrap">
             <FramingChip value={article.ai_framing_direction} />
             <span className="text-xs text-muted-foreground">intensity {article.ai_language_intensity?.toFixed(2) ?? "—"} · fact {article.ai_fact_ratio?.toFixed(2) ?? "—"}</span>
