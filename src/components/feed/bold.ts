@@ -87,6 +87,17 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number) {
   return lines
 }
 
+/** Wraps text to at most max lines; if it had to cut, ends the last line with "…" so it doesn't read as complete. */
+function wrapMax(ctx: CanvasRenderingContext2D, text: string, maxW: number, max: number) {
+  const all = wrap(ctx, text, maxW)
+  if (all.length <= max) return all
+  const lines = all.slice(0, max)
+  let last = lines[max - 1]
+  while (last.includes(" ") && ctx.measureText(`${last}…`).width > maxW) last = last.slice(0, last.lastIndexOf(" "))
+  lines[max - 1] = `${last.replace(/[\s,;:.\-–—]+$/, "")}…`
+  return lines
+}
+
 /** Draws a 1080×1350 card (Instagram portrait size) for a story. */
 export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
   try { await document.fonts.ready } catch { /* fonts optional */ }
@@ -121,7 +132,7 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
   if (s.hook) {
     ctx.fillStyle = "#FFFFFF"
     ctx.font = "800 40px Inter, sans-serif"
-    for (const l of wrap(ctx, s.hook, W - P * 2).slice(0, 3)) { ctx.fillText(l, P, y); y += 52 }
+    for (const l of wrapMax(ctx, s.hook, W - P * 2, 3)) { ctx.fillText(l, P, y); y += 52 }
     y += 34
   }
   // No gist yet (story not analysed): show how outlets are headlining it instead of an empty section.
@@ -143,11 +154,13 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
     ctx.globalAlpha = 1
     y += 36
     ctx.font = "600 32px Inter, sans-serif"
-    for (const l of wrap(ctx, `“${h.headline}”`, W - P * 2).slice(0, 3)) { ctx.fillText(l, P, y + 30); y += 42 }
+    for (const l of wrapMax(ctx, `“${h.headline}”`, W - P * 2, 3)) { ctx.fillText(l, P, y + 30); y += 42 }
     y += 34
   }
   for (const f of facts) {
-    if (y > H - 220) break
+    // Keep clear of the footer band (starts at H - 130): fewer lines if space is short, and no label without its fact.
+    const room = Math.floor((H - 130 - 24 - (y + (f.status ? 54 : 0) + 30)) / 44) + 1
+    if (room < 1) break
     if (f.status) {
       const lab = FACT_LABEL[f.status]
       ctx.font = "800 22px Inter, sans-serif"
@@ -160,7 +173,7 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
     }
     ctx.fillStyle = "#FFFFFF"
     ctx.font = "600 34px Inter, sans-serif"
-    const fl = wrap(ctx, f.text, W - P * 2).slice(0, 3)
+    const fl = wrapMax(ctx, f.text, W - P * 2, Math.min(3, room))
     for (const l of fl) { ctx.fillText(l, P, y + 30); y += 44 }
     y += 30
   }
@@ -173,7 +186,7 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
     ctx.fillStyle = "#FFFFFF"
     ctx.font = "600 32px Inter, sans-serif"
     let yy = y + 66
-    for (const l of wrap(ctx, shot.line, W - P * 2 - 26).slice(0, 3)) { ctx.fillText(l, P + 26, yy); yy += 42 }
+    for (const l of wrapMax(ctx, shot.line, W - P * 2 - 26, 3)) { ctx.fillText(l, P + 26, yy); yy += 42 }
   }
 
   ctx.fillStyle = sw.bg; ctx.fillRect(0, H - 130, W, 130)
