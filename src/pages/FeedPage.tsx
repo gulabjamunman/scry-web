@@ -321,10 +321,13 @@ export default function FeedPage() {
     : []
 
   // The lead is the first breaking story, or the top story when nothing is breaking.
-  const lead = feed ? (feed.breaking[0] ?? feed.top[0]) : undefined
+  // A chosen topic steers the lead too, so the pills above it filter the whole page.
+  const lead = feed
+    ? (feed.breaking.find(inTopic) ?? feed.top.find(inTopic) ?? (topic === "All" ? undefined : all.find(inTopic)))
+    : undefined
   const restBreaking = feed?.breaking.filter(s => s.id !== lead?.id && inTopic(s)) ?? []
   const top = feed?.top.filter(s => s.id !== lead?.id && inTopic(s)) ?? []
-  const more = feed?.more.filter(inTopic) ?? []
+  const more = feed?.more.filter(s => s.id !== lead?.id && inTopic(s)) ?? []
   const headline = feed ? [...feed.breaking, ...feed.top] : []
   const catchUpStories = (headline.length ? headline : all).slice(0, 8)
 
@@ -426,8 +429,6 @@ export default function FeedPage() {
           </div>
         ) : (
           <>
-            {lead && <LeadStory s={lead} videos={byStory[lead.id] || []} />}
-
             {/* Topics */}
             {topics.length > 2 && (
               <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
@@ -444,6 +445,8 @@ export default function FeedPage() {
                 })}
               </div>
             )}
+
+            {lead && <LeadStory s={lead} videos={byStory[lead.id] || []} />}
 
             {restBreaking.length > 0 && (
               <section className="space-y-5">
