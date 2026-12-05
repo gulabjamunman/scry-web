@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { supabase } from "@/lib/supabase"
-import { Telescope, ArrowLeft, Mail } from "lucide-react"
+import { ArrowLeft, Mail } from "lucide-react"
+import Wordmark from "@/components/Wordmark"
 
 export default function ForgotPasswordPage() {
   const navigate  = useNavigate()
@@ -72,9 +73,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-sm space-y-6">
 
         <div className="text-center space-y-3">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border bg-card shadow-sm">
-            <Telescope className="h-5 w-5 text-primary" />
-          </div>
+          <Wordmark className="text-2xl" />
           <div>
             <h1 className="text-xl font-bold tracking-tight">Reset your password</h1>
             <p className="text-sm text-muted-foreground mt-1">

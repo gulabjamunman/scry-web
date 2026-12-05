@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
-import { Telescope, LogIn, UserPlus, Eye, EyeOff } from "lucide-react"
+import { LogIn, UserPlus, Eye, EyeOff } from "lucide-react"
+import Wordmark from "@/components/Wordmark"
 import { signIn } from "@/lib/auth"
 
 export default function LoginPage() {
@@ -43,9 +44,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm space-y-6">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border bg-card shadow-sm">
-            <Telescope className="h-5 w-5 text-primary" />
-          </div>
+          <Wordmark className="text-2xl" />
           <div>
             <h1 className="text-xl font-bold tracking-tight">Sign in to SCRY</h1>
             <p className="text-sm text-muted-foreground mt-1">

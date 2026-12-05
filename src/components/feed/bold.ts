@@ -114,6 +114,9 @@ export async function drawShareCard(s: FeedStory): Promise<Blob | null> {
   ctx.fillStyle = sw.fg
   ctx.font = "900 34px Inter, sans-serif"
   ctx.fillText("SCRY", P, P + 20)
+  ctx.beginPath()                                   // the wordmark's dot
+  ctx.arc(P + ctx.measureText("SCRY").width + 11, P + 12, 6, 0, Math.PI * 2)
+  ctx.fill()
   ctx.font = "700 26px Inter, sans-serif"
   const tag = (s.dominant_topic || "").toUpperCase()
   ctx.fillText(tag, W - P - ctx.measureText(tag).width, P + 18)

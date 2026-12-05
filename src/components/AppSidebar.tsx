@@ -8,7 +8,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Home, Youtube, Telescope } from "lucide-react"
+import { Home, Youtube } from "lucide-react"
+import Wordmark from "@/components/Wordmark"
 
 // The feed (stories, breaking news, search) and the full video list.
 const items = [
@@ -21,13 +22,8 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarContent>
         <div className="px-4 py-5 border-b">
-          <div className="flex items-center gap-2.5">
-            <Telescope className="h-5 w-5 text-sidebar-primary" />
-            <div>
-              <h1 className="text-sm font-bold tracking-tight text-sidebar-primary">SCRY</h1>
-              <p className="text-[10px] text-muted-foreground">How the news is being told</p>
-            </div>
-          </div>
+          <Wordmark className="text-base" />
+          <p className="mt-0.5 text-[10px] text-muted-foreground">How the news is being told</p>
         </div>
         <SidebarGroup>
           <SidebarGroupContent>

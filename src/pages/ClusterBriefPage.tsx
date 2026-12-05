@@ -88,7 +88,7 @@ function ScoreRow({ label, value, color = "#111827" }: { label: string; value: s
 function Spinner({ label }: { label: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100vh", gap: 16, fontFamily: "system-ui, sans-serif" }}>
-      <div style={{ fontWeight: 800, fontSize: 18, letterSpacing: "-0.5px", color: "#111827" }}>SCRY</div>
+      <div style={{ fontWeight: 800, fontSize: 18, letterSpacing: "-0.5px", color: "#111827" }}>SCRY<span style={{ display: "inline-block", width: 5, height: 5, borderRadius: "50%", background: "#C6FF3D", marginLeft: 4, verticalAlign: "middle" }} /></div>
       <div style={{ width: 28, height: 28, borderRadius: "50%", border: "3px solid #e5e7eb", borderTopColor: "#111827", animation: "spin 0.8s linear infinite" }} />
       <p style={{ fontSize: 13, color: "#6b7280" }}>{label}</p>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -99,7 +99,7 @@ function Spinner({ label }: { label: string }) {
 function ErrorScreen({ message }: { message: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100vh", gap: 12, fontFamily: "system-ui, sans-serif", padding: "0 24px", textAlign: "center" }}>
-      <div style={{ fontWeight: 800, fontSize: 18, letterSpacing: "-0.5px", color: "#111827" }}>SCRY</div>
+      <div style={{ fontWeight: 800, fontSize: 18, letterSpacing: "-0.5px", color: "#111827" }}>SCRY<span style={{ display: "inline-block", width: 5, height: 5, borderRadius: "50%", background: "#C6FF3D", marginLeft: 4, verticalAlign: "middle" }} /></div>
       <p style={{ color: "#6b7280", fontSize: 14, lineHeight: 1.6, maxWidth: 340 }}>{message}</p>
       <button onClick={() => window.close()} style={{ fontSize: 12, color: "#2563eb", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
         Close tab
@@ -191,7 +191,7 @@ export default function ClusterBriefPage() {
         {/* Header strip */}
         <div style={{ background: "#111827", color: "white", padding: "20px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ fontFamily: "system-ui, sans-serif", fontWeight: 800, fontSize: 22, letterSpacing: "-0.5px" }}>SCRY</div>
+            <div style={{ fontFamily: "system-ui, sans-serif", fontWeight: 800, fontSize: 22, letterSpacing: "-0.5px" }}>SCRY<span style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", background: "#C6FF3D", marginLeft: 5, verticalAlign: "middle" }} /></div>
             <div style={{ width: 1, height: 24, background: "rgba(255,255,255,0.2)" }} />
             <div>
               <div style={{ fontSize: 10, color: "rgba(255,255,255,0.6)", fontFamily: "system-ui", letterSpacing: "0.12em", textTransform: "uppercase" }}>Narrative Intelligence Brief</div>

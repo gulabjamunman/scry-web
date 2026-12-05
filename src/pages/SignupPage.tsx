@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Telescope, UserPlus, Eye, EyeOff, Mail, ArrowRight } from "lucide-react"
+import { UserPlus, Eye, EyeOff, Mail, ArrowRight } from "lucide-react"
+import Wordmark from "@/components/Wordmark"
 import { signUp, resendConfirmationEmail } from "@/lib/auth"
 
 type Stage = "form" | "check-email" | "error"
@@ -86,9 +87,7 @@ export default function SignupPage() {
         <div className="w-full max-w-sm space-y-6">
           {/* Header */}
           <div className="text-center space-y-3">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border bg-card shadow-sm">
-              <Telescope className="h-5 w-5 text-primary" />
-            </div>
+            <Wordmark className="text-2xl" />
             <div>
               <h1 className="text-xl font-bold tracking-tight">Create your account</h1>
               <p className="text-sm text-muted-foreground mt-1">
