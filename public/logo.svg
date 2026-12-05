@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 36" fill="none">
+  <!-- SCRY wordmark, as shown in the site header -->
+  <text x="0" y="27" font-family="Inter, 'Segoe UI Black', 'Arial Black', system-ui, sans-serif" font-size="30" font-weight="900"
+        letter-spacing="-1.2" fill="#FFFFFF">SCRY</text>
+  <circle cx="89" cy="19" r="4" fill="#C6FF3D"/>
+</svg>
