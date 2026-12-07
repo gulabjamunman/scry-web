@@ -226,9 +226,9 @@ export default function WatchVideoPage() {
           )}
         </div>
 
-        {/* Scry's read */}
+        {/* SCRY's read */}
         <div className="space-y-2.5">
-          <p className="text-[11px] font-mono tracking-widest uppercase text-muted-foreground">Scry's read</p>
+          <p className="text-[11px] font-mono tracking-widest uppercase text-muted-foreground">SCRY's read</p>
 
           {ex["overall interpretation"] && (
             <p className="text-sm leading-relaxed rounded-xl bg-muted/40 p-3.5">{ex["overall interpretation"]}</p>

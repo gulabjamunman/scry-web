@@ -2,7 +2,7 @@ import { format, parseISO } from "date-fns"
 import type { ClusterArticle, ClusterPublisherStat } from "@/lib/api"
 
 // The story's numbers in plain words: how many reports came out each day, and,
-// for the reports Scry has scored, how each outlet framed it.
+// for the reports SCRY has scored, how each outlet framed it.
 
 const day = (s: string) => { try { return format(parseISO(s), "EEE d MMM") } catch { return s.slice(0, 10) } }
 
@@ -52,7 +52,7 @@ export function OutletFraming({ stats, total }: { stats: ClusterPublisherStat[];
       <div>
         <p className="text-lg font-black">How each outlet framed it</p>
         <p className="text-sm font-semibold text-muted-foreground">
-          {scored ? `From the ${scored} of ${total} reports Scry has scored so far.` : "None of these reports have been scored yet. Scores appear after the next analysis run."}
+          {scored ? `From the ${scored} of ${total} reports SCRY has scored so far.` : "None of these reports have been scored yet. Scores appear after the next analysis run."}
         </p>
       </div>
       {stats.length > 0 && (

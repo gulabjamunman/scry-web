@@ -1,4 +1,4 @@
-// Data + plain-language verdicts for the Watch section (YouTube videos Scry has analysed).
+// Data + plain-language verdicts for the Watch section (YouTube videos SCRY has analysed).
 import { supabase } from "@/lib/supabase"
 
 export type Claim = { text: string; claim_type?: string; reason?: string; impact?: string }

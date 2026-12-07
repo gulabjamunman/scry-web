@@ -1291,6 +1291,9 @@ export default function AdminPage() {
             <p className="text-xs text-muted-foreground font-mono">SCRY control panel · restricted access</p>
           </div>
         </div>
+        <a href="/admin/instagram" className="ml-auto mr-2 flex items-center gap-1.5 text-xs font-semibold text-primary border border-primary/40 rounded-lg px-3 py-1.5">
+          Instagram posts
+        </a>
         <button
           onClick={handleSignOut}
           className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors border rounded-lg px-3 py-1.5 hover:border-muted-foreground"
