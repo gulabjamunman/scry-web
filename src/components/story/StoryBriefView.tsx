@@ -535,7 +535,7 @@ function Implications({ brief }: { brief: StoryBrief }) {
               </div>
             )
           })}
-          <p className="text-xs text-muted-foreground">Only numbers that appear in reports are shown. Scry does not calculate its own.</p>
+          <p className="text-xs text-muted-foreground">Only numbers that appear in reports are shown. SCRY does not calculate its own.</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -623,7 +623,7 @@ function Coverage({ brief, articles, silent }: { brief: StoryBrief; articles: Cl
       </div>
       {silent.length > 0 && (
         <p className="text-xs text-muted-foreground">
-          Not covered by: {silent.join(", ")} (among outlets Scry tracks). Scry does not guess why.
+          Not covered by: {silent.join(", ")} (among outlets SCRY tracks). SCRY does not guess why.
         </p>
       )}
     </Section>

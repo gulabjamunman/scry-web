@@ -22,6 +22,7 @@ import NotFound                   from "./pages/NotFound";
 // ── Admin ──────────────────────────────────────────────────────────────────
 import AdminLoginPage             from "./pages/AdminLoginPage";
 import AdminPage                  from "./pages/AdminPage";
+import AdminInstagramPage                  from "./pages/AdminInstagramPage";
 import AdminGuard                 from "./components/AdminGuard";
 
 const queryClient = new QueryClient();
@@ -85,6 +86,7 @@ const App = () => (
             <Routes>
               <Route path="/admin/login" element={<AdminLoginPage />} />
               <Route path="/admin"       element={<AdminGuard><AdminPage /></AdminGuard>} />
+              <Route path="/admin/instagram" element={<AdminGuard><AdminInstagramPage /></AdminGuard>} />
               <Route path="/*"           element={<AppLayout />} />
             </Routes>
           </FreeClusterProvider>

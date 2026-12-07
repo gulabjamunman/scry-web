@@ -3,7 +3,7 @@ import { ChevronDown, Crosshair, Brain, Eye } from "lucide-react"
 import type { FeedStory } from "@/lib/feed"
 import { SHOT_LABEL } from "./bold"
 
-// Scry's voice: the hook, the call-outs of bad reporting ("shots fired"),
+// SCRY's voice: the hook, the call-outs of bad reporting ("shots fired"),
 // the "before you share" self-check, and a tally of who got called out.
 
 export function Hook({ s, className = "" }: { s: FeedStory; className?: string }) {

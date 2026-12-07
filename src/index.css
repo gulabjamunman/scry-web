@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* Scry is dark and loud everywhere: one palette, no light mode. */
+  /* SCRY is dark and loud everywhere: one palette, no light mode. */
   :root, .dark {
     --background: 240 15% 5%;
     --foreground: 0 0% 98%;

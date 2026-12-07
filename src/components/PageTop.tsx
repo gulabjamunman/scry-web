@@ -7,7 +7,7 @@ export default function PageTop({ back, to }: { back?: { href: string; label: st
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-4">
-        <Link to="/" className="flex items-center" aria-label="Scry home">
+        <Link to="/" className="flex items-center" aria-label="SCRY home">
           <Wordmark className="text-xl" />
         </Link>
         {back && (
