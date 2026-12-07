@@ -8,7 +8,7 @@ const adminSupabase: SupabaseClient = createClient(
   {
     auth: {
       storageKey:         "scry-admin-session",
-      storage:            window.sessionStorage,
+      storage:            window.localStorage,   // stay signed in on this device until Sign out
       autoRefreshToken:   true,
       persistSession:     true,
       detectSessionInUrl: false,
